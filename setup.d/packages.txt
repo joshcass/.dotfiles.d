@@ -3,6 +3,7 @@ bemenu-wayland
 blueman
 bluez
 ccid
+chafa
 cups
 diff-so-fancy
 direnv

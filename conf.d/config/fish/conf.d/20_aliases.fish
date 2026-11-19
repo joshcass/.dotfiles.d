@@ -11,3 +11,5 @@ alias aset="asdf"
 alias ll="ls -lFhqa --color=auto"
 alias ls="ls -Fh --color=auto"
 alias la="ls -Fha --color=auto"
+
+alias icat="chafa"
