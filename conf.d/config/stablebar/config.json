@@ -484,6 +484,34 @@
       "shown": [
         "symbol"
       ]
+    },
+    {
+      "id": "power",
+      "type": "text",
+      "position": "right",
+      "text": "\uf011",
+      "menu": [
+        {
+          "title": "Lock Screen",
+          "onClick": "osascript -e 'tell application \"System Events\" to keystroke \"q\" using {control down, command down}'"
+        },
+        {
+          "title": "Sleep",
+          "onClick": "pmset sleepnow"
+        },
+        {
+          "title": "Log Out\u2026",
+          "onClick": "osascript -e 'tell application \"loginwindow\" to \u00abevent aevtrlgo\u00bb'"
+        },
+        {
+          "title": "Restart\u2026",
+          "onClick": "osascript -e 'tell application \"loginwindow\" to \u00abevent aevtrrst\u00bb'"
+        },
+        {
+          "title": "Shut Down\u2026",
+          "onClick": "osascript -e 'tell application \"loginwindow\" to \u00abevent aevtrsdn\u00bb'"
+        }
+      ]
     }
   ],
   "popupDefaults": {
