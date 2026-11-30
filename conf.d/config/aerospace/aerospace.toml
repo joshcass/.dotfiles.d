@@ -50,8 +50,8 @@ gaps.outer.right      = 5
 
 [mode.main.binding]
     # --- Basics ---
-    # $mod+Return: terminal (new Alacritty window, or launch Alacritty)
-    cmd-alt-ctrl-enter = '''exec-and-forget /Applications/Alacritty.app/Contents/MacOS/alacritty msg create-window || open -n /Applications/Alacritty.app'''
+    # $mod+Return: terminal. Was: alacritty msg create-window || open -n /Applications/Alacritty.app
+    cmd-alt-ctrl-enter = 'exec-and-forget open -na /Applications/Ghostty.app'   # new process per window
 
     # $mod+Shift+q: kill
     cmd-alt-ctrl-shift-q = 'close'
@@ -180,4 +180,8 @@ gaps.outer.right      = 5
 
 [[on-window-detected]]
     if.app-id = 'org.alacritty'
+    run = 'move-node-to-workspace 4'
+
+[[on-window-detected]]
+    if.app-id = 'com.mitchellh.ghostty'
     run = 'move-node-to-workspace 4'

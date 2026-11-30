@@ -1,0 +1,14 @@
+# Ghostty config, ported from ../alacritty/alacritty.toml
+# Follows the system light/dark appearance automatically.
+theme = light:iTerm2 Solarized Light,dark:iTerm2 Solarized Dark
+
+font-family = Hack Nerd Font
+font-size = 14
+
+window-padding-x = 3
+window-padding-y = 3
+
+# Same bindings as Alacritty
+keybind = ctrl+shift+r=new_window
+keybind = f11=toggle_fullscreen
+keybind = shift+enter=text:\x1b\r
