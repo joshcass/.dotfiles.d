@@ -1,0 +1,496 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.20.0/stablebar.schema.json",
+  "theme": {
+    "id": "slim",
+    "enabled": false
+  },
+  "tokens": {
+    "bg": "#2e3440",
+    "fg": "#eceff4",
+    "grey": "#4c566a",
+    "accent": "#81a1c1",
+    "red": "#bf616a",
+    "orange": "#d08770",
+    "green": "#a3be8c"
+  },
+  "bar": {
+    "position": "bottom",
+    "height": 25,
+    "offset": 0,
+    "margin": 0,
+    "spacing": 4,
+    "background": "@token.bg",
+    "hideMenuBar": true,
+    "keepWindowsClear": false,
+    "inset": 0,
+    "motion": "none",
+    "morphPopups": false
+  },
+  "defaults": {
+    "fontName": "Hack Nerd Font Propo",
+    "fontSize": 13,
+    "foreground": "@token.bg",
+    "background": "@token.accent",
+    "paddingHorizontal": 10,
+    "paddingVertical": 0,
+    "cornerRadius": 0,
+    "hoverBackground": null,
+    "height": 25,
+    "borderWidth": 0,
+    "borderColor": null,
+    "shadowColor": null
+  },
+  "workspaceSource": "aerospace",
+  "widgets": [
+    {
+      "id": "workspaces",
+      "type": "workspaces",
+      "position": "left",
+      "background": "#00000000",
+      "style": {
+        "foreground": "@token.fg",
+        "paddingHorizontal": 0
+      },
+      "workspace": {
+        "indicator": "background",
+        "showEmpty": false,
+        "hideWorkspaces": [
+          "S"
+        ],
+        "style": {
+          "paddingHorizontal": 5,
+          "foreground": "@token.fg",
+          "states": {
+            "focused": {
+              "background": "@token.accent",
+              "foreground": "@token.bg"
+            }
+          },
+          "show": "apps",
+          "height": 25
+        },
+        "appStyle": {
+          "fontName": "Hack Nerd Font Propo",
+          "fontSize": 15,
+          "foreground": "@token.fg"
+        },
+        "focusedAppStyle": {
+          "foreground": "@token.bg"
+        },
+        "appGlyphs": {
+          "io.ungoogled-software.ungoogled-chromium": "\uf268",
+          "com.neovide.neovide": "\ue62b",
+          "com.mitchellh.ghostty": "\uee41",
+          "org.mozilla.firefox": "\uf269",
+          "com.tinyspeck.slackmacgap": "\uf198",
+          "*": "\uf2d0"
+        }
+      }
+    },
+    {
+      "id": "idle-inhibitor",
+      "type": "script",
+      "position": "right",
+      "command": "\"$CONFIG_DIR/plugins/amphetamine.sh\"",
+      "onClick": ":",
+      "interval": 30,
+      "events": [
+        "wake"
+      ],
+      "background": "@token.bg",
+      "style": {
+        "foreground": "@token.fg",
+        "states": {
+          "active": {
+            "background": "@token.orange",
+            "foreground": "@token.bg"
+          }
+        }
+      },
+      "tooltip": ""
+    },
+    {
+      "id": "network",
+      "type": "script",
+      "position": "right",
+      "command": "\"$CONFIG_DIR/plugins/network.sh\"",
+      "interval": 30,
+      "events": [
+        "wifiChange",
+        "wake"
+      ],
+      "open": "x-apple.systempreferences:com.apple.wifi-settings-extension",
+      "style": {
+        "states": {
+          "disconnected": {
+            "background": "@token.red"
+          }
+        }
+      }
+    },
+    {
+      "id": "cpu",
+      "type": "system",
+      "position": "right",
+      "details": true,
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "children": [
+          {
+            "type": "text",
+            "text": "\uf233"
+          },
+          {
+            "type": "field",
+            "field": "cpu",
+            "alignment": "trailing",
+            "style": {
+              "width": 24
+            }
+          },
+          {
+            "type": "text",
+            "text": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "memory",
+      "type": "system",
+      "position": "right",
+      "details": true,
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "children": [
+          {
+            "type": "text",
+            "text": "\uefc5"
+          },
+          {
+            "type": "field",
+            "field": "memory",
+            "alignment": "trailing",
+            "style": {
+              "width": 24
+            }
+          },
+          {
+            "type": "text",
+            "text": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "disk",
+      "type": "disk",
+      "position": "right",
+      "details": true,
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "children": [
+          {
+            "type": "text",
+            "text": "\uf0a0"
+          },
+          {
+            "type": "field",
+            "field": "percent",
+            "alignment": "trailing",
+            "style": {
+              "width": 24
+            }
+          },
+          {
+            "type": "text",
+            "text": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "brightness",
+      "type": "script",
+      "position": "right",
+      "command": "\"$CONFIG_DIR/plugins/brightness.py\"",
+      "interval": 5,
+      "events": [
+        "wake"
+      ],
+      "actions": {
+        "scrollUp": "\"$CONFIG_DIR/plugins/brightness.sh\" down",
+        "scrollDown": "\"$CONFIG_DIR/plugins/brightness.sh\" up"
+      },
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "children": [
+          {
+            "type": "text",
+            "text": "\udb80\udce0"
+          },
+          {
+            "type": "field",
+            "field": "percent",
+            "alignment": "trailing",
+            "style": {
+              "width": 24
+            }
+          },
+          {
+            "type": "text",
+            "text": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound",
+      "type": "audio",
+      "position": "right",
+      "details": true,
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "children": [
+          {
+            "type": "text",
+            "text": "\ueee8",
+            "showWhen": {
+              "field": "muted",
+              "equals": "true"
+            }
+          },
+          {
+            "type": "row",
+            "style": {
+              "spacing": 4
+            },
+            "hideWhen": {
+              "field": "muted",
+              "equals": "true"
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "\uf026"
+              },
+              {
+                "type": "field",
+                "field": "volume",
+                "alignment": "trailing",
+                "style": {
+                  "width": 24
+                }
+              },
+              {
+                "type": "text",
+                "text": "%"
+              }
+            ]
+          }
+        ]
+      },
+      "rules": [
+        {
+          "when": {
+            "field": "muted",
+            "equals": "true"
+          },
+          "state": "muted"
+        }
+      ],
+      "style": {
+        "states": {
+          "muted": {
+            "background": "@token.orange"
+          }
+        }
+      },
+      "actions": {
+        "scrollUp": "\"$CONFIG_DIR/plugins/volume.sh\" down",
+        "scrollDown": "\"$CONFIG_DIR/plugins/volume.sh\" up"
+      }
+    },
+    {
+      "id": "bluetooth",
+      "type": "bluetooth",
+      "position": "right",
+      "open": "x-apple.systempreferences:com.apple.BluetoothSettings",
+      "style": {
+        "fontSize": 16
+      },
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "children": [
+          {
+            "type": "text",
+            "text": "\udb80\udcb2",
+            "showWhen": {
+              "field": "power",
+              "equals": "off"
+            }
+          },
+          {
+            "type": "text",
+            "text": "\udb80\udcaf",
+            "showWhen": {
+              "field": "text",
+              "equals": ""
+            },
+            "hideWhen": {
+              "field": "power",
+              "equals": "off"
+            }
+          },
+          {
+            "type": "text",
+            "text": "\udb80\udcb1",
+            "hideWhenEmpty": "text"
+          },
+          {
+            "type": "list",
+            "source": "devices",
+            "orientation": "horizontal",
+            "row": {
+              "type": "row",
+              "style": {
+                "spacing": 2
+              },
+              "hideWhenEmpty": "level",
+              "children": [
+                {
+                  "type": "field",
+                  "field": "level",
+                  "style": {
+                    "fontSize": 13
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "%",
+                  "style": {
+                    "fontSize": 13
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "battery",
+      "type": "battery",
+      "position": "right",
+      "details": true,
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "children": [
+          {
+            "type": "symbol",
+            "source": "icon"
+          },
+          {
+            "type": "field",
+            "field": "percent",
+            "alignment": "trailing",
+            "style": {
+              "width": 24
+            }
+          },
+          {
+            "type": "text",
+            "text": "%"
+          }
+        ]
+      },
+      "rules": [
+        {
+          "when": {
+            "field": "state",
+            "equals": "charging"
+          },
+          "state": "charging"
+        },
+        {
+          "when": {
+            "value": "percent",
+            "below": 0.15
+          },
+          "state": "critical"
+        }
+      ],
+      "style": {
+        "states": {
+          "charging": {
+            "background": "@token.green"
+          },
+          "critical": {
+            "background": "@token.red"
+          }
+        }
+      }
+    },
+    {
+      "id": "clock",
+      "type": "clock",
+      "position": "right",
+      "details": true,
+      "format": "dd-MM | HH:mm",
+      "background": "@token.grey",
+      "style": {
+        "foreground": "@token.fg"
+      }
+    },
+    {
+      "id": "tray",
+      "type": "menuBarItems",
+      "position": "right",
+      "hidden": [
+        {
+          "app": "com.apple.controlcenter",
+          "item": "com.apple.menuextra.battery"
+        },
+        {
+          "app": "com.apple.controlcenter",
+          "item": "com.apple.menuextra.wifi"
+        },
+        {
+          "app": "com.apple.controlcenter",
+          "item": "com.apple.menuextra.clock"
+        }
+      ],
+      "shown": [
+        "symbol"
+      ]
+    }
+  ],
+  "popupDefaults": {
+    "background": "@token.bg",
+    "foreground": "@token.fg",
+    "borderWidth": 0,
+    "borderColor": null,
+    "cornerRadius": 4
+  }
+}
