@@ -10,3 +10,6 @@ window-padding-y = 3
 quit-after-last-window-closed = false
 
 keybind = f11=toggle_fullscreen
+
+# Machine-specific overrides (e.g. the macOS work laptop), loaded last; ignored when absent
+config-file = ?macos.ghostty
