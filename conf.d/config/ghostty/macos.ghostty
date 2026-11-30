@@ -1,0 +1,6 @@
+# macOS (work laptop) overrides, loaded last by config.ghostty via `config-file`.
+# Shared settings (theme, font family, padding, F11) live in config.ghostty.
+font-size = 14
+
+keybind = ctrl+shift+r=new_window
+keybind = shift+enter=text:\x1b\r
