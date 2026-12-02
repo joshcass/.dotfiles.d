@@ -168,7 +168,7 @@ gaps.outer.right      = 5
 
 [[on-window-detected]]
     if.app-id = 'com.tinyspeck.slackmacgap'
-    run = 'move-node-to-workspace 2'
+    run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
     if.app-id = 'io.ungoogled-software.ungoogled-chromium'
@@ -176,12 +176,12 @@ gaps.outer.right      = 5
 
 [[on-window-detected]]
     if.app-id = 'com.neovide.neovide'
-    run = 'move-node-to-workspace 3'
+    run = 'move-node-to-workspace 4'
 
 [[on-window-detected]]
     if.app-id = 'org.alacritty'
-    run = 'move-node-to-workspace 4'
+    run = 'move-node-to-workspace 5'
 
 [[on-window-detected]]
     if.app-id = 'com.mitchellh.ghostty'
-    run = 'move-node-to-workspace 4'
+    run = 'move-node-to-workspace 5'
