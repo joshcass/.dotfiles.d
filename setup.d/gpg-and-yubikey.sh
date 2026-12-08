@@ -15,7 +15,7 @@ update_gpg_agent() {
 }
 
 echo "Adding GPG key"
-gpg --recv-keys 9ED743C49E12ED4077E26A8BBBF76C7AC21E4CBD
+gpg --keyserver hkps://keys.openpgp.org --recv-keys D913515EC2DC65C490553AA07AE842952D26CD4A
 
 echo "Linking GPG keys from Yubikey smartcard"
 gpg --card-status

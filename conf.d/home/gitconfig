@@ -1,7 +1,7 @@
 [user]
   name = Josh Cass
   username = joshcass
-  signingkey = B6FA5BC9
+	signingkey = D913515EC2DC65C490553AA07AE842952D26CD4A
 
 [color]
   ui = auto
